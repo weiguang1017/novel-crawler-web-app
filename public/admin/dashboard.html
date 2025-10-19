@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仪表板 - 小说爬虫管理系统</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📚 管理系统</h2>
+                <p class="text-muted">小说爬虫</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">📊 仪表板</a>
+                <a href="users.html" class="nav-item">👥 用户管理</a>
+                <a href="logs.html" class="nav-item">📝 操作日志</a>
+                <a href="config.html" class="nav-item">⚙️ 系统配置</a>
+            </nav>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="topbar">
+                <h1 class="topbar-title">仪表板</h1>
+                <div class="topbar-user">
+                    <span id="adminName">管理员</span>
+                    <button onclick="logout()" class="btn btn-primary">登出</button>
+                </div>
+            </header>
+            
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 统计卡片 -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">总用户数</span>
+                            <span class="stat-card-icon">👥</span>
+                        </div>
+                        <div class="stat-card-value" id="totalUsers">0</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">总爬取次数</span>
+                            <span class="stat-card-icon">📊</span>
+                        </div>
+                        <div class="stat-card-value" id="totalCrawls">0</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">今日活跃用户</span>
+                            <span class="stat-card-icon">🔥</span>
+                        </div>
+                        <div class="stat-card-value" id="activeUsers">0</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">今日爬取</span>
+                            <span class="stat-card-icon">📈</span>
+                        </div>
+                        <div class="stat-card-value" id="todayCrawls">0</div>
+                    </div>
+                </div>
+                
+                <!-- 欢迎信息 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">欢迎使用小说爬虫管理系统</h3>
+                    </div>
+                    <p>系统功能：</p>
+                    <ul>
+                        <li>👥 用户管理 - 查看和管理所有用户</li>
+                        <li>📝 操作日志 - 查看所有爬取记录</li>
+                        <li>⚙️ 系统配置 - 调整系统参数</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="admin-common.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

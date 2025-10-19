@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户管理 - 小说爬虫管理系统</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📚 管理系统</h2>
+                <p class="text-muted">小说爬虫</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">📊 仪表板</a>
+                <a href="users.html" class="nav-item active">👥 用户管理</a>
+                <a href="logs.html" class="nav-item">📝 操作日志</a>
+                <a href="config.html" class="nav-item">⚙️ 系统配置</a>
+            </nav>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="topbar">
+                <h1 class="topbar-title">用户管理</h1>
+                <div class="topbar-user">
+                    <span id="adminName">管理员</span>
+                    <button onclick="logout()" class="btn btn-primary">登出</button>
+                </div>
+            </header>
+            
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 搜索和筛选 -->
+                <div class="card">
+                    <div class="form-group">
+                        <input type="text" id="searchInput" placeholder="搜索用户昵称或 OpenID..." 
+                               style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                    </div>
+                </div>
+                
+                <!-- 用户列表 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">用户列表</h3>
+                    </div>
+                    <div id="userTableContainer" class="table-container">
+                        <div style="text-align: center; padding: 40px;">加载中...</div>
+                    </div>
+                    
+                    <!-- 分页 -->
+                    <div id="pagination" class="pagination"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="admin-common.js"></script>
+    <script src="admin-users.js"></script>
+</body>
+</html>

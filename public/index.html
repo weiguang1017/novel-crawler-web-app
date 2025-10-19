@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说爬虫 - 简洁高效的小说下载工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header-bar">
+                <div class="title-section">
+                    <h1 class="title">📚 小说爬虫</h1>
+                    <p class="subtitle">输入小说网址，一键下载TXT格式</p>
+                </div>
+                <div class="user-section">
+                    <button id="loginBtn" class="login-btn">登录</button>
+                    <div id="userInfo" class="user-info hidden">
+                        <span id="userName" class="user-name"></span>
+                        <button id="logoutBtn" class="logout-btn">退出</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="chapterLimitInfo" class="chapter-limit-info">
+                未登录状态，仅可下载前 <strong>10章</strong> 内容
+            </div>
+            
+            <!-- URL输入表单 -->
+            <form id="crawlForm" class="form">
+                <div class="input-group">
+                    <input 
+                        type="url" 
+                        id="urlInput" 
+                        class="url-input" 
+                        placeholder="请输入小说目录页URL..."
+                        required
+                    >
+                    <button type="submit" id="submitBtn" class="submit-btn">
+                        开始爬取
+                    </button>
+                    <button type="button" id="stopBtn" class="stop-btn hidden">
+                        停止
+                    </button>
+                </div>
+            </form>
+            
+            <!-- 错误消息显示区域 -->
+            <div id="errorMessage" class="error-message hidden"></div>
+            
+            <!-- 进度显示区域 -->
+            <div id="progressSection" class="progress-section hidden">
+                <div class="progress-info">
+                    <span id="progressText">准备中...</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div id="currentChapter" class="current-chapter"></div>
+            </div>
+            
+            <!-- 下载链接区域 -->
+            <div id="downloadSection" class="download-section hidden">
+                <div class="success-icon">✓</div>
+                <p class="success-text">小说爬取完成！</p>
+                <a id="downloadLink" href="#" class="download-btn" download>
+                    下载TXT文件
+                </a>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>提示：请确保输入的是小说目录页URL，支持大多数小说网站</p>
+        </footer>
+    </div>
+    
+    <!-- 登录弹窗 -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2>微信扫码登录</h2>
+            <div class="qr-container">
+                <div id="qrCode" class="qr-code">
+                    <div class="qr-loading">生成二维码中...</div>
+                </div>
+                <p class="qr-tip">请使用微信扫描二维码登录</p>
+                <p class="qr-status" id="qrStatus"></p>
+            </div>
+            <div class="test-login">
+                <button id="testLoginBtn" class="test-login-btn">测试登录（开发用）</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
